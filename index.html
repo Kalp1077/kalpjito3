@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TCL F3070LG-2 – Keyur Mobile & Electronics</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow:  #FFC400;
+    --yellow2: #FFD740;
+    --dark:    #1E1E1E;
+    --mid:     #2E2E2E;
+    --card:    #363636;
+    --gray:    #646464;
+    --lgray:   #9A9A9A;
+    --bg:      #282828;
+    --white:   #FFFFFF;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left {
+    opacity: 0; transform: translateX(-30px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right {
+    opacity: 0; transform: translateX(30px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* HEADER */
+  .header {
+    background: var(--dark);
+    border-bottom: 3px solid var(--yellow);
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  }
+  .header-inner {
+    display: flex; align-items: center; gap: 14px; padding: 14px 20px;
+  }
+  .header-inner img { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; }
+  .brand-name {
+    font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 800; line-height: 1.2;
+  }
+  .brand-name span { color: var(--yellow); }
+  .brand-sub {
+    font-size: 10px; color: var(--lgray);
+    letter-spacing: 1.5px; text-transform: uppercase; margin-top: 2px;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--dark) 0%, #2a2a2a 60%, #1a1a1a 100%);
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; text-align: center; padding: 60px 24px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content:''; position:absolute; width:500px; height:500px;
+    background: radial-gradient(circle, rgba(255,196,0,0.07) 0%, transparent 70%);
+    top:-100px; right:-100px; border-radius:50%; animation: pulse 4s ease-in-out infinite;
+  }
+  .hero::after {
+    content:''; position:absolute; width:350px; height:350px;
+    background: radial-gradient(circle, rgba(255,196,0,0.05) 0%, transparent 70%);
+    bottom:-80px; left:-60px; border-radius:50%; animation: pulse 4s ease-in-out infinite 2s;
+  }
+  @keyframes pulse { 0%,100%{transform:scale(1);opacity:1;} 50%{transform:scale(1.15);opacity:0.7;} }
+
+  .hero-badge {
+    display:inline-flex; align-items:center; gap:6px;
+    background:rgba(255,196,0,0.15); border:1px solid rgba(255,196,0,0.4);
+    color:var(--yellow); font-size:11px; font-weight:600;
+    letter-spacing:2px; text-transform:uppercase;
+    padding:7px 18px; border-radius:50px; margin-bottom:28px;
+    animation: fadeDown 0.8s ease forwards;
+  }
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-20px);} to{opacity:1;transform:translateY(0);} }
+
+  .wm-hero {
+    width:180px; height:180px; margin:0 auto 30px;
+    position:relative; animation: floatUp 0.9s ease 0.2s both;
+  }
+  @keyframes floatUp { from{opacity:0;transform:translateY(40px) scale(0.85);} to{opacity:1;transform:translateY(0) scale(1);} }
+  .wm-body {
+    width:160px; height:160px;
+    background:linear-gradient(145deg,#333,#1a1a1a); border-radius:22px;
+    border:2px solid rgba(255,196,0,0.3); position:absolute; top:10px; left:10px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.6),inset 0 1px 0 rgba(255,255,255,0.05);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .drum-outer {
+    width:110px; height:110px; border-radius:50%;
+    background:conic-gradient(from 0deg,#2a2a2a,#3a3a3a,#2a2a2a,#444,#2a2a2a);
+    border:4px solid rgba(255,196,0,0.4);
+    display:flex; align-items:center; justify-content:center;
+    animation: drumSpin 5s linear infinite;
+    box-shadow:0 0 20px rgba(255,196,0,0.15);
+  }
+  @keyframes drumSpin { to{transform:rotate(360deg);} }
+  .drum-center {
+    width:50px; height:50px;
+    background:radial-gradient(circle,#404040,#1a1a1a);
+    border-radius:50%; border:3px solid rgba(255,196,0,0.5);
+    box-shadow:inset 0 2px 8px rgba(0,0,0,0.5);
+  }
+  .water-ring {
+    position:absolute; border:2px solid rgba(255,196,0,0.2);
+    border-radius:50%; animation: ripple 3s ease-out infinite;
+  }
+  .water-ring:nth-child(1){width:180px;height:180px;top:0;left:0;animation-delay:0s;}
+  .water-ring:nth-child(2){width:210px;height:210px;top:-15px;left:-15px;animation-delay:1s;}
+  .water-ring:nth-child(3){width:240px;height:240px;top:-30px;left:-30px;animation-delay:2s;}
+  @keyframes ripple { 0%{transform:scale(0.8);opacity:0.6;} 100%{transform:scale(1.1);opacity:0;} }
+
+  .hero h1 {
+    font-family:'Syne',sans-serif; font-size:clamp(30px,8vw,46px);
+    font-weight:800; line-height:1.15; margin-bottom:10px;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+  .hero h1 em { color:var(--yellow); font-style:normal; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:translateY(0);} }
+
+  .model-pill {
+    display:inline-block; background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.1); font-size:11px;
+    color:var(--lgray); padding:5px 14px; border-radius:50px;
+    letter-spacing:1.2px; text-transform:uppercase; margin:8px 0 16px;
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+  .hero-desc {
+    font-size:16px; color:rgba(255,255,255,0.7);
+    max-width:340px; margin:0 auto 24px; line-height:1.65;
+    animation: fadeUp 0.8s ease 0.5s both;
+  }
+  .stars { color:var(--yellow); font-size:22px; letter-spacing:4px; animation: fadeUp 0.8s ease 0.6s both; }
+
+  .scroll-hint {
+    position:absolute; bottom:28px; left:50%; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+    color:var(--lgray); font-size:11px; letter-spacing:1.5px; text-transform:uppercase;
+    animation: bounce 2s ease infinite;
+  }
+  .scroll-hint svg { opacity:0.5; }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(6px);} }
+
+  /* STATS BAR */
+  .stats-bar {
+    background:var(--yellow);
+    display:grid; grid-template-columns:repeat(4,1fr);
+    position:relative; overflow:hidden;
+  }
+  .stats-bar::before {
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,0.08),transparent);
+    animation: shimmer 3s ease infinite;
+  }
+  @keyframes shimmer { from{transform:translateX(-100%);} to{transform:translateX(100%);} }
+  .stat-item { padding:20px 8px; text-align:center; border-right:1px solid rgba(0,0,0,0.1); position:relative; }
+  .stat-item:last-child { border-right:none; }
+  .stat-num { font-family:'Syne',sans-serif; font-size:22px; font-weight:800; color:var(--dark); line-height:1; margin-bottom:4px; }
+  .stat-label { font-size:10px; color:rgba(0,0,0,0.55); text-transform:uppercase; letter-spacing:0.5px; line-height:1.3; }
+
+  /* SECTIONS */
+  .section { padding:48px 22px; border-bottom:1px solid rgba(255,255,255,0.06); }
+  .section-eyebrow {
+    font-size:10px; text-transform:uppercase; letter-spacing:2.5px;
+    color:var(--yellow); margin-bottom:6px; display:flex; align-items:center; gap:8px;
+  }
+  .section-eyebrow::after { content:''; flex:1; height:1px; background:rgba(255,196,0,0.25); }
+  .section-title { font-family:'Syne',sans-serif; font-size:24px; font-weight:800; margin-bottom:24px; line-height:1.2; }
+
+  /* FEATURE CARDS */
+  .features-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .feat-card {
+    background:var(--card); border:1px solid rgba(255,196,0,0.12);
+    border-radius:18px; padding:20px 16px;
+    transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1), border-color 0.3s, box-shadow 0.3s;
+    cursor:default;
+  }
+  .feat-card:hover { transform:translateY(-5px) scale(1.02); border-color:var(--yellow); box-shadow:0 12px 32px rgba(255,196,0,0.12); }
+  .feat-card.wide { grid-column:1 / -1; }
+  .feat-card.wide:hover { transform:translateY(-4px); }
+  .feat-icon { font-size:32px; margin-bottom:12px; display:block; transition:transform 0.3s; }
+  .feat-card:hover .feat-icon { transform:scale(1.2) rotate(-5deg); }
+  .feat-title { font-family:'Syne',sans-serif; font-size:12px; font-weight:700; color:var(--yellow); margin-bottom:7px; text-transform:uppercase; letter-spacing:0.6px; }
+  .feat-desc { font-size:13px; color:rgba(255,255,255,0.68); line-height:1.6; }
+
+  /* WHY BUY */
+  .why-list { list-style:none; }
+  .why-item {
+    display:flex; gap:16px; padding:18px 0; border-bottom:1px solid rgba(255,255,255,0.06);
+    align-items:flex-start; transition:background 0.25s; border-radius:12px; padding-left:8px;
+  }
+  .why-item:hover { background:rgba(255,196,0,0.04); }
+  .why-item:last-child { border-bottom:none; }
+  .why-num {
+    font-family:'Syne',sans-serif; font-size:30px; font-weight:800;
+    color:transparent; -webkit-text-stroke:1.5px var(--yellow);
+    min-width:42px; line-height:1; transition:color 0.25s,-webkit-text-stroke 0.25s;
+  }
+  .why-item:hover .why-num { color:var(--yellow); -webkit-text-stroke:0px; }
+  .why-text strong { display:block; font-size:15px; font-weight:600; margin-bottom:4px; color:var(--white); }
+  .why-text span { font-size:13px; color:rgba(255,255,255,0.58); line-height:1.55; }
+
+  /* PROGRAMS */
+  .programs-scroll { display:flex; flex-wrap:wrap; gap:9px; }
+  .prog-pill {
+    background:rgba(255,196,0,0.09); border:1px solid rgba(255,196,0,0.28);
+    border-radius:50px; padding:7px 16px; font-size:12px; color:var(--yellow2);
+    font-weight:500; transition:background 0.2s,transform 0.2s; white-space:nowrap; cursor:default;
+  }
+  .prog-pill:hover { background:var(--yellow); color:var(--dark); transform:scale(1.06); border-color:var(--yellow); }
+
+  /* BIG STATS */
+  .big-stats { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .big-stat {
+    background:var(--card); border-radius:16px; padding:22px 16px;
+    text-align:center; border:1px solid rgba(255,196,0,0.1);
+    transition:border-color 0.3s,box-shadow 0.3s;
+  }
+  .big-stat:hover { border-color:var(--yellow); box-shadow:0 8px 24px rgba(255,196,0,0.1); }
+  .big-stat-num { font-family:'Syne',sans-serif; font-size:36px; font-weight:800; color:var(--yellow); line-height:1; margin-bottom:6px; }
+  .big-stat-label { font-size:12px; color:var(--lgray); line-height:1.4; text-transform:uppercase; letter-spacing:0.5px; }
+
+  /* SPECS TABLE */
+  .specs-table { width:100%; border-collapse:collapse; }
+  .specs-table tr { transition:background 0.2s; }
+  .specs-table tr:hover td { background:rgba(255,196,0,0.05) !important; }
+  .specs-table tr:nth-child(even) td { background:rgba(255,255,255,0.03); }
+  .specs-table td { padding:12px 10px; font-size:13px; border-bottom:1px solid rgba(255,255,255,0.05); vertical-align:top; }
+  .specs-table td:first-child { color:var(--lgray); width:44%; font-size:11px; text-transform:uppercase; letter-spacing:0.6px; }
+  .specs-table td:last-child { color:var(--white); font-weight:500; }
+
+  /* TICKER */
+  .ticker-wrap { background:var(--yellow); overflow:hidden; padding:12px 0; white-space:nowrap; }
+  .ticker { display:inline-flex; animation: ticker 22s linear infinite; gap:0; }
+  .ticker-item {
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'Syne',sans-serif; font-size:13px; font-weight:700;
+    color:var(--dark); padding:0 32px; text-transform:uppercase; letter-spacing:1px;
+  }
+  .ticker-dot { width:6px; height:6px; background:var(--dark); border-radius:50%; opacity:0.4; flex-shrink:0; }
+  @keyframes ticker { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* WARRANTY CARD */
+  .warranty-card {
+    background:linear-gradient(135deg,#2a2a2a,#1e1e1e); border:2px solid var(--yellow);
+    border-radius:20px; padding:30px 22px; text-align:center; margin:0 20px 24px;
+    position:relative; overflow:hidden;
+  }
+  .warranty-card::before {
+    content:''; position:absolute; top:-40px; right:-40px;
+    width:120px; height:120px;
+    background:radial-gradient(circle,rgba(255,196,0,0.15) 0%,transparent 70%);
+    border-radius:50%;
+  }
+  .w-icon { font-size:36px; display:block; margin-bottom:10px; }
+  .warranty-card h3 { font-family:'Syne',sans-serif; font-size:20px; font-weight:800; margin-bottom:10px; }
+  .warranty-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:20px; }
+  .w-badge { background:rgba(255,196,0,0.08); border:1px solid rgba(255,196,0,0.3); border-radius:14px; padding:16px 10px; }
+  .w-badge-num { font-family:'Syne',sans-serif; font-size:40px; font-weight:800; color:var(--yellow); line-height:1; }
+  .w-badge-label { font-size:11px; color:var(--lgray); text-transform:uppercase; letter-spacing:0.6px; line-height:1.5; margin-top:6px; }
+
+  /* CTA */
+  .promoter-cta {
+    background:linear-gradient(135deg,#1e1e1e,#252525); border-top:3px solid var(--yellow);
+    padding:36px 22px; text-align:center;
+  }
+  .promoter-cta h3 { font-family:'Syne',sans-serif; font-size:22px; font-weight:800; margin-bottom:12px; }
+  .promoter-cta p { font-size:14px; color:rgba(255,255,255,0.6); line-height:1.7; margin-bottom:24px; max-width:320px; margin-left:auto; margin-right:auto; }
+  .cta-btn {
+    display:inline-block; background:var(--yellow); color:var(--dark);
+    font-family:'Syne',sans-serif; font-weight:800; font-size:14px;
+    padding:14px 28px; border-radius:50px; text-decoration:none;
+    transition:transform 0.2s,box-shadow 0.2s;
+    box-shadow:0 4px 20px rgba(255,196,0,0.35);
+  }
+  .cta-btn:hover { transform:scale(1.04); box-shadow:0 8px 30px rgba(255,196,0,0.5); }
+
+  /* PARTICLE */
+  .particle {
+    position:absolute; border-radius:50%; background:rgba(255,196,0,0.6);
+    animation: float var(--dur) var(--delay) ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100%{transform:translateY(0) translateX(0);opacity:0;}
+    20%{opacity:0.8;}
+    80%{opacity:0.4;}
+    100%{transform:translateY(-200px) translateX(var(--drift));opacity:0;}
+  }
+
+  /* FOOTER */
+  footer {
+    background:var(--dark); border-top:1px solid rgba(255,255,255,0.06);
+    padding:24px 22px; text-align:center; font-size:11px;
+    color:var(--lgray); line-height:1.8;
+  }
+  .footer-logo { display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:8px; }
+  .footer-logo img { width:32px; height:32px; border-radius:6px; }
+  .footer-logo span { font-family:'Syne',sans-serif; font-size:14px; font-weight:800; color:var(--white); }
+  .footer-logo span b { color:var(--yellow); font-weight:800; }
+
+  /* BRAND BADGE */
+  .brand-badge {
+    display:inline-block; background:rgba(255,196,0,0.12);
+    border:1px solid rgba(255,196,0,0.3); color:var(--yellow);
+    font-size:10px; font-weight:700; letter-spacing:1.5px;
+    text-transform:uppercase; padding:4px 12px; border-radius:50px; margin-bottom:14px;
+  }
+
+  /* LOWEST PRICE BANNER */
+  .price-banner {
+    background: linear-gradient(135deg, #1a1a1a 0%, #222 50%, #1a1a1a 100%);
+    border-top: 3px solid var(--yellow);
+    border-bottom: 3px solid var(--yellow);
+    padding: 28px 22px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .price-banner::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 10px,
+      rgba(255,196,0,0.03) 10px,
+      rgba(255,196,0,0.03) 20px
+    );
+  }
+  .price-crown {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 8px;
+    animation: crownBounce 2s ease-in-out infinite;
+  }
+  @keyframes crownBounce {
+    0%,100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-8px) rotate(5deg); }
+  }
+  .price-banner-tag {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--dark);
+    font-family: 'Syne', sans-serif;
+    font-size: 11px; font-weight: 800;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 5px 16px; border-radius: 50px;
+    margin-bottom: 14px;
+  }
+  .price-banner h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(22px, 6vw, 32px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .price-banner h2 em { color: var(--yellow); font-style: normal; }
+  .price-banner p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.65;
+    max-width: 320px;
+    margin: 0 auto 20px;
+    position: relative;
+  }
+  .price-compare-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 10px;
+    align-items: center;
+    max-width: 360px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .price-box {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .price-box.winner {
+    background: rgba(255,196,0,0.12);
+    border: 2px solid var(--yellow);
+    box-shadow: 0 0 20px rgba(255,196,0,0.2);
+  }
+  .price-box-brand {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 1px;
+    color: var(--lgray); margin-bottom: 6px;
+  }
+  .price-box.winner .price-box-brand { color: var(--yellow); font-weight: 700; }
+  .price-box-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px; font-weight: 800; color: var(--white); line-height: 1;
+  }
+  .price-box.winner .price-box-num { color: var(--yellow); font-size: 24px; }
+  .price-box-tag {
+    font-size: 9px; color: var(--lgray);
+    text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px;
+  }
+  .price-box.winner .price-box-tag { color: rgba(255,196,0,0.7); }
+  .vs-badge {
+    background: var(--mid); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50%; width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: var(--lgray);
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div>
+      <div class="brand-name">Keyur Mobile <span>&amp; Electronics</span></div>
+      <div class="brand-sub">Your Trusted Appliance Partner</div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div id="particles"></div>
+
+  <div class="hero-badge">⚡ 2026 Edition</div>
+
+  <div class="wm-hero">
+    <div class="water-ring"></div>
+    <div class="water-ring"></div>
+    <div class="water-ring"></div>
+    <div class="wm-body">
+      <div class="drum-outer">
+        <div class="drum-center"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="brand-badge">TCL</div>
+  <h1><em>TCL</em> F3070LG-2</h1>
+  <div class="model-pill">Model · F3070LG-2 · 2026</div>
+  <p class="hero-desc">7 Kg Fully Automatic Top Load Washing Machine with Water Blow Pulsator, Fuzzy Control &amp; 5-Star Energy Rating.</p>
+  <div class="stars">★★★★★</div>
+
+  <div class="scroll-hint">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item reveal">
+    <div class="stat-num">7 Kg</div>
+    <div class="stat-label">Capacity</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">700</div>
+    <div class="stat-label">RPM Spin</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">10</div>
+    <div class="stat-label">Programs</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">5★</div>
+    <div class="stat-label">Energy Rating</div>
+  </div>
+</div>
+
+<!-- LOWEST PRICE BANNER -->
+<div class="price-banner reveal">
+  <span class="price-crown">👑</span>
+  <div class="price-banner-tag">🏆 Segment Leader</div>
+  <h2>Lowest Price<br>in <em>Its Segment</em></h2>
+  <p>Premium 5-Star features, 10-year motor warranty, Fuzzy Control tech — all at the most competitive price point in the 7 Kg top-load segment.</p>
+  <div class="price-compare-grid">
+    <div class="price-box">
+      <div class="price-box-brand">Competitors</div>
+      <div class="price-box-num">Higher</div>
+      <div class="price-box-tag">Similar specs</div>
+    </div>
+    <div class="vs-badge">VS</div>
+    <div class="price-box winner">
+      <div class="price-box-brand">TCL F3070LG-2</div>
+      <div class="price-box-num">Best ₹</div>
+      <div class="price-box-tag">Same features</div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="section">
+  <div class="section-eyebrow reveal">Key Features</div>
+  <h2 class="section-title reveal">Built for <em style="color:var(--yellow)">Modern Families</em></h2>
+
+  <div class="features-grid">
+    <div class="feat-card reveal">
+      <span class="feat-icon">💧</span>
+      <div class="feat-title">Water Blow Pulsator</div>
+      <p class="feat-desc">Powerful water jets deliver deep cleaning without damaging your fabrics.</p>
+    </div>
+    <div class="feat-card reveal">
+      <span class="feat-icon">🧠</span>
+      <div class="feat-title">Fuzzy Control</div>
+      <p class="feat-desc">Auto-detects load size and adjusts water, time &amp; spin for optimal results.</p>
+    </div>
+    <div class="feat-card reveal">
+      <span class="feat-icon">⚡</span>
+      <div class="feat-title">5-Star Energy Rating</div>
+      <p class="feat-desc">Saves power &amp; reduces electricity bills — eco-friendly for everyday use.</p>
+    </div>
+    <div class="feat-card reveal">
+      <span class="feat-icon">🔋</span>
+      <div class="feat-title">Memory Backup</div>
+      <p class="feat-desc">Resumes the exact cycle point after a power cut — no rewashing needed.</p>
+    </div>
+    <div class="feat-card reveal">
+      <span class="feat-icon">🛡️</span>
+      <div class="feat-title">IPX4 Waterproof Body</div>
+      <p class="feat-desc">Rust-free, waterproof construction built to last in humid laundry environments.</p>
+    </div>
+    <div class="feat-card reveal">
+      <span class="feat-icon">🔒</span>
+      <div class="feat-title">Child &amp; Safety Lock</div>
+      <p class="feat-desc">Prevents accidental programme changes — peace of mind in homes with kids.</p>
+    </div>
+    <div class="feat-card wide reveal">
+      <span class="feat-icon">🌊</span>
+      <div class="feat-title">8 Adjustable Water Levels</div>
+      <p class="feat-desc">Fine-tune water usage for every load type — from a single shirt to heavy blankets — optimising each wash for maximum efficiency at just 16.8 litres per cycle.</p>
+    </div>
+    <div class="feat-card wide reveal" style="background:linear-gradient(135deg,rgba(255,196,0,0.1),rgba(255,196,0,0.04));border-color:rgba(255,196,0,0.4);">
+      <span class="feat-icon">👑</span>
+      <div class="feat-title">Lowest Price in Segment</div>
+      <p class="feat-desc">The TCL F3070LG-2 delivers 5-Star energy efficiency, Fuzzy Control auto-detection, 10-year motor warranty and 10 wash programmes — features that rivals charge significantly more for. Maximum value, minimum spend.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY BUY -->
+<section class="section">
+  <div class="section-eyebrow reveal">Why Choose It</div>
+  <h2 class="section-title reveal">5 Reasons Your <em style="color:var(--yellow)">Customer Will Love It</em></h2>
+  <ul class="why-list">
+    <li class="why-item reveal">
+      <span class="why-num">01</span>
+      <div class="why-text">
+        <strong>👑 Lowest Price in Its Segment</strong>
+        <span>Same 5-Star rating, Fuzzy Control, 10-wash programmes and a 10-year motor warranty — at the best price in the 7 Kg top-load segment. Unbeatable value for money.</span>
+      </div>
+    </li>
+    <li class="why-item reveal">
+      <span class="why-num">02</span>
+      <div class="why-text">
+        <strong>Perfect Family Size</strong>
+        <span>7 Kg capacity handles the daily laundry of a 6–8 member household in a single load — no multiple cycles needed.</span>
+      </div>
+    </li>
+    <li class="why-item reveal">
+      <span class="why-num">03</span>
+      <div class="why-text">
+        <strong>Smarter Wash, Lower Bills</strong>
+        <span>5-Star energy rating with Aqua Save &amp; Energy Saver modes means cleaner clothes with less power and water consumption.</span>
+      </div>
+    </li>
+    <li class="why-item reveal">
+      <span class="why-num">04</span>
+      <div class="why-text">
+        <strong>Built to Outlast</strong>
+        <span>2-Year product warranty + 10-Year motor warranty backs every purchase with long-term confidence.</span>
+      </div>
+    </li>
+    <li class="why-item reveal">
+      <span class="why-num">05</span>
+      <div class="why-text">
+        <strong>Quick Wash in 25 Minutes</strong>
+        <span>Urgent laundry sorted fast — the Quick Wash programme delivers fresh results in just 25 minutes.</span>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<!-- WASH PROGRAMS -->
+<section class="section">
+  <div class="section-eyebrow reveal">Wash Programs</div>
+  <h2 class="section-title reveal">10 Programs for <em style="color:var(--yellow)">Every Fabric</em></h2>
+  <div class="programs-scroll reveal">
+    <span class="prog-pill">🌀 Mixed</span>
+    <span class="prog-pill">⚡ Quick (25 min)</span>
+    <span class="prog-pill">🌸 Delicate</span>
+    <span class="prog-pill">🌿 Energy Saver</span>
+    <span class="prog-pill">👖 Jeans</span>
+    <span class="prog-pill">💧 Aqua Save</span>
+    <span class="prog-pill">🛁 Soak Wash</span>
+    <span class="prog-pill">🛏️ Blanket</span>
+    <span class="prog-pill">🥁 Drum Clean</span>
+    <span class="prog-pill">👶 Baby Care</span>
+  </div>
+</section>
+
+<!-- BIG STATS -->
+<section class="section">
+  <div class="section-eyebrow reveal">By The Numbers</div>
+  <h2 class="section-title reveal">Impressive <em style="color:var(--yellow)">Performance Stats</em></h2>
+  <div class="big-stats">
+    <div class="big-stat reveal">
+      <div class="big-stat-num">360W</div>
+      <div class="big-stat-label">Universal Motor Power</div>
+    </div>
+    <div class="big-stat reveal">
+      <div class="big-stat-num">700</div>
+      <div class="big-stat-label">RPM Max Spin Speed</div>
+    </div>
+    <div class="big-stat reveal">
+      <div class="big-stat-num">8</div>
+      <div class="big-stat-label">Water Level Settings</div>
+    </div>
+    <div class="big-stat reveal">
+      <div class="big-stat-num">10</div>
+      <div class="big-stat-label">Wash Programmes</div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECS TABLE -->
+<section class="section">
+  <div class="section-eyebrow reveal">Full Specifications</div>
+  <h2 class="section-title reveal">Technical <em style="color:var(--yellow)">Details</em></h2>
+  <table class="specs-table reveal">
+    <tbody>
+      <tr><td>Brand</td><td>TCL</td></tr>
+      <tr><td>Model</td><td>F3070LG-2 (Dark Grey)</td></tr>
+      <tr><td>Year</td><td>2026</td></tr>
+      <tr><td>Type</td><td>Fully Automatic Top Load</td></tr>
+      <tr><td>Wash Capacity</td><td>7 Kg</td></tr>
+      <tr><td>Dryer Capacity</td><td>7 Kg</td></tr>
+      <tr><td>Spin Speed</td><td>700 RPM</td></tr>
+      <tr><td>Motor</td><td>360W Universal Motor</td></tr>
+      <tr><td>Energy Rating</td><td>5 Star</td></tr>
+      <tr><td>Wash Programs</td><td>10</td></tr>
+      <tr><td>Water Level Settings</td><td>8</td></tr>
+      <tr><td>Water Consumption</td><td>16.8 Litres (optimised)</td></tr>
+      <tr><td>Drum Material</td><td>Stainless Steel</td></tr>
+      <tr><td>Wash Technology</td><td>Water Blow Pulsator / Pulsator Rotate</td></tr>
+      <tr><td>Control Type</td><td>Fuzzy Logic (Auto Load Detection)</td></tr>
+      <tr><td>Memory Backup</td><td>Yes</td></tr>
+      <tr><td>Child Lock</td><td>Yes</td></tr>
+      <tr><td>Safety Lock</td><td>Yes</td></tr>
+      <tr><td>Water Resistance</td><td>IPX4 Rated</td></tr>
+      <tr><td>Power Supply</td><td>AC 220–230V, 50 Hz</td></tr>
+      <tr><td>Colour</td><td>Dark Grey</td></tr>
+      <tr><td>Ideal For</td><td>Family of 6–8 Members</td></tr>
+      <tr><td>Product Warranty</td><td>2 Years</td></tr>
+      <tr><td>Motor Warranty</td><td>10 Years</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item"><span class="ticker-dot"></span> 👑 Lowest Price in Segment</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> 2 Year Product Warranty</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> 10 Year Motor Warranty</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Water Blow Pulsator</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Fuzzy Control Technology</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> 5 Star Energy Rating</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> 7 Kg Capacity</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> 10 Wash Programs</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Memory Backup</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> IPX4 Waterproof Body</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="ticker-item"><span class="ticker-dot"></span> 👑 Lowest Price in Segment</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> 2 Year Product Warranty</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> 10 Year Motor Warranty</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Water Blow Pulsator</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Fuzzy Control Technology</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> 5 Star Energy Rating</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> 7 Kg Capacity</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> 10 Wash Programs</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Memory Backup</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> IPX4 Waterproof Body</span>
+  </div>
+</div>
+
+<!-- WARRANTY -->
+<div class="warranty-card reveal" style="margin-top:28px;">
+  <span class="w-icon">🛡️</span>
+  <h3>Rock-Solid Warranty</h3>
+  <p style="color:rgba(255,255,255,0.6); font-size:14px; line-height:1.6;">TCL backs this machine long after the purchase — giving your customer total peace of mind.</p>
+  <div class="warranty-grid">
+    <div class="w-badge">
+      <div class="w-badge-num">2</div>
+      <div class="w-badge-label">Years on<br>Product</div>
+    </div>
+    <div class="w-badge">
+      <div class="w-badge-num">10</div>
+      <div class="w-badge-label">Years on<br>Motor</div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="promoter-cta reveal">
+  <h3>Ready to Close the Deal? 🤝</h3>
+  <p>7 Kg powerhouse, 5-Star efficiency, Fuzzy Control smarts, and a 10-year motor warranty — your customer wins every time.</p>
+  <a href="#" class="cta-btn">Ask Us for the Best Price →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <span>Keyur Mobile <b>&amp; Electronics</b></span>
+  </div>
+  TCL F3070LG-2 · 2026 Edition<br>
+  Specifications subject to change. Refer to product box for final details.
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `left:${Math.random()*100}%;bottom:${Math.random()*20}%;--dur:${4+Math.random()*5}s;--delay:${Math.random()*6}s;--drift:${(Math.random()-0.5)*60}px;width:${2+Math.random()*4}px;height:${2+Math.random()*4}px;opacity:0;`;
+    container.appendChild(p);
+  }
+
+  document.querySelectorAll('.feat-card').forEach((card, i) => { card.style.transitionDelay = (i * 0.05) + 's'; });
+</script>
+</body>
+</html>
